@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dokkaebi - free 8-bit watch face</title>
+<style>
+body{margin:0;background:#0c1226;color:#eef2ff;font:17px/1.6 system-ui,"Leelawadee UI",sans-serif}
+main{max-width:920px;margin:auto;padding:28px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px}
+h1{margin:0;font-size:32px}h2{font-size:20px;margin:24px 0 4px}
+img,#qr svg{display:block;width:100%;max-width:340px;height:auto}#qr svg{background:#fff;border-radius:12px}
+select{display:block;font:inherit;width:100%;max-width:340px;padding:10px;margin:4px 0 16px;border-radius:8px}
+a{color:#ffc069}ol{padding-left:22px}.note{color:#b9c4e6;font-size:15px}
+</style>
+<main>
+<div>
+<h1>Dokkaebi</h1>
+<p>Raise an 8-bit Dokkaebi, a Korean goblin, just by walking. Every step gives EXP. 100% free.</p>
+<img id="pic" src="round.gif" alt="Preview of the Dokkaebi watch face">
+<p class="note">10 forms, 1 rebirth, a new daily quest, weather, heart rate, steps, calories and always-on display. English and Thai.</p>
+</div>
+<div>
+<label for="model"><b>1. Choose your watch / เลือกรุ่นนาฬิกา</b></label>
+<select id="model"></select>
+<b>2. Scan with the Zepp app / สแกนจากในแอป Zepp</b>
+<div id="qr"></div>
+<p><a id="open">On your phone? Try opening it in Zepp</a></p>
+<h2>How to install</h2>
+<ol>
+<li>One time only: in Zepp open Profile &gt; Settings &gt; About and tap the Zepp logo 7 times to turn on Developer Mode.</li>
+<li>Profile &gt; your watch &gt; scroll down &gt; Developer Mode.</li>
+<li>Tap + or the scan icon and scan the QR code. A normal camera app will not work.</li>
+<li>Install, then allow access to health data. EXP needs your step count.</li>
+</ol>
+<h2>วิธีติดตั้ง</h2>
+<ol>
+<li>ทำครั้งเดียว: ในแอป Zepp เข้า Profile &gt; Settings &gt; About แล้วแตะโลโก้ Zepp 7 ครั้ง</li>
+<li>Profile &gt; ชื่อนาฬิกา &gt; เลื่อนลงล่างสุด &gt; Developer Mode</li>
+<li>กด + หรือไอคอนสแกน แล้วสแกน QR นี้ กล้องธรรมดาใช้ไม่ได้</li>
+<li>กดติดตั้ง และอนุญาตข้อมูลสุขภาพ เพราะ EXP ใช้จำนวนก้าว</li>
+</ol>
+<p class="note">Fan-made and not affiliated with Zepp Health. Checked on a computer, not on every watch model. Removing the watch face deletes your progress.</p>
+</div>
+</main>
+<script type="module">
+import qrcode from './qrcode.mjs'
+const models = [["Active", "Active", "dokkaebi-390-2.zip", "square"], ["Active", "Active 2 Round", "dokkaebi-466-21.zip", "round"], ["Active", "Active 2 Square", "dokkaebi-390-6.zip", "square"], ["Active", "Active 3 Premium", "dokkaebi-466-21.zip", "round"], ["Active", "Active Edge", "dokkaebi-360-2.zip", "round"], ["Active", "Active Max", "dokkaebi-480-32.zip", "round"], ["Balance", "Balance", "dokkaebi-480-6.zip", "round"], ["Balance", "Balance 2", "dokkaebi-480-32.zip", "round"], ["Balance", "Balance 2 XT", "dokkaebi-480-32.zip", "round"], ["Balance", "Balance 3", "dokkaebi-480-32.zip", "round"], ["Balance", "Balance 3 Ti", "dokkaebi-480-32.zip", "round"], ["Balance", "Balance Ultra", "dokkaebi-480-32.zip", "round"], ["Bip", "Bip 5 Core", "dokkaebi-320-3.zip", "square"], ["Bip", "Bip 5 Unity", "dokkaebi-320-3.zip", "square"], ["Bip", "Bip 6", "dokkaebi-390-6.zip", "square"], ["Bip", "Bip Max", "dokkaebi-432-1.zip", "square"], ["Cheetah", "Cheetah 2 Pro", "dokkaebi-466-21.zip", "round"], ["Cheetah", "Cheetah 2 Ultra", "dokkaebi-480-32.zip", "round"], ["Cheetah", "Cheetah Pro", "dokkaebi-480-6.zip", "round"], ["Cheetah", "Cheetah Round", "dokkaebi-454-4.zip", "round"], ["Cheetah", "Cheetah Square", "dokkaebi-390-3.zip", "square"], ["Falcon", "Falcon", "dokkaebi-416-2.zip", "round"], ["GTR", "GTR 4", "dokkaebi-466-3.zip", "round"], ["GTS", "GTS 4", "dokkaebi-390-3.zip", "square"], ["T-Rex", "T-Rex 3", "dokkaebi-480-32.zip", "round"], ["T-Rex", "T-Rex 3 Pro 44mm", "dokkaebi-466-21.zip", "round"], ["T-Rex", "T-Rex 3 Pro 48mm", "dokkaebi-480-32.zip", "round"], ["T-Rex", "T-Rex Dual Solar", "dokkaebi-466-21.zip", "round"], ["T-Rex", "T-Rex Ultra", "dokkaebi-454-4.zip", "round"], ["T-Rex", "T-Rex Ultra 2", "dokkaebi-480-32.zip", "round"]]
+const $ = (id) => document.getElementById(id)
+for (const [group, name] of models) {
+  let g = [...$('model').children].find((e) => e.label === group)
+  if (!g) { g = document.createElement('optgroup'); g.label = group; $('model').append(g) }
+  g.append(new Option(name, name))
+}
+function show() {
+  const m = models.find((x) => x[1] === $('model').value)
+  const link = new URL('files/' + m[2], location.href).href.replace(/^https?:/, 'zpkd1:')
+  const q = qrcode(0, 'M'); q.addData(link); q.make()
+  $('qr').innerHTML = q.createSvgTag({ cellSize: 8, margin: 32, scalable: true })
+  $('open').href = link
+  $('pic').src = m[3] + '.gif'
+}
+$('model').value = 'Balance 2'
+$('model').onchange = show
+show()
+</script>
+</html>
